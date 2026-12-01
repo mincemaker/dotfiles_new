@@ -21,6 +21,7 @@ lazydocker = "latest"
 mitmproxy = "latest"
 "pipx:linecast" = "latest"
 "npm:ccusage" = "latest"
+"pipx:gputaskman" = "latest"
 
 [settings.pipx]
 uvx = true
