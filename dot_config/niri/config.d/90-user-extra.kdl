@@ -160,7 +160,7 @@ binds {
     Ctrl+Alt+Delete { quit; }
 
     // App launchers
-    Alt+Space { spawn "rofi" "-show" "drun" "-terminal" "alacritty"; }
+    Alt+Space { spawn "rofi" "-show" "drun" "-terminal" "foot"; }
     Mod+B { spawn "firefox"; }
 
     // Mod+H/L: 端で隣モニターへ移動（70-binds.kdl の focus-column-left/right を上書き）
