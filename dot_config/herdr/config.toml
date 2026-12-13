@@ -1,0 +1,56 @@
+onboarding = false
+
+[terminal]
+new_cwd = "follow"
+
+[ui]
+mouse_capture = true
+sidebar_width = 32
+confirm_close = false
+pane_borders = true
+
+[advanced]
+scrollback_limit_bytes = 52428800
+
+[theme]
+name = "catppuccin"
+
+# Mirrors the tmux config in home-manager (modules/tmux.nix).
+[keys]
+prefix = "ctrl+z"
+
+new_tab = "prefix+c"
+next_tab = ["prefix+n", "prefix+ctrl+n"]
+previous_tab = "prefix+p"
+rename_tab = "prefix+shift+a"
+close_tab = "prefix+shift+k"
+# Digits 2 and 3 split panes as in tmux, so tab switching moves off the prefix.
+switch_tab = "alt+1..9"
+
+split_horizontal = "prefix+2"
+split_vertical = "prefix+3"
+
+close_pane = "prefix+k"
+zoom = "prefix+z"
+copy_mode = ["prefix+y", "prefix+["]
+resize_pane_left = "prefix+ctrl+h"
+resize_pane_down = "prefix+ctrl+j"
+resize_pane_up = "prefix+ctrl+k"
+resize_pane_right = "prefix+ctrl+l"
+
+# Unbound: prefix+hjkl defaults clash with close_pane on k; panes cycle with prefix+o.
+focus_pane_left = []
+focus_pane_down = []
+focus_pane_up = []
+focus_pane_right = []
+cycle_pane_next = "prefix+o"
+open_notification_target = "prefix+shift+o"
+swap_pane_left = "alt+shift+h"
+swap_pane_down = "alt+shift+j"
+swap_pane_up = "alt+shift+k"
+swap_pane_right = "alt+shift+l"
+
+goto = ["prefix+g", "prefix+b"]
+workspace_picker = ["prefix+w", "prefix+shift+t"]
+toggle_sidebar = "prefix+shift+b"
+reload_config = "prefix+ctrl+r"
