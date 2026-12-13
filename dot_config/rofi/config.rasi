@@ -162,6 +162,9 @@ configuration {
       action: "kb-cancel";
       delay:  0;
   }
+  drun {
+      gio-launch: false;
+  }
   filebrowser {
       directories-first: true;
       sorting-method:    "name";
