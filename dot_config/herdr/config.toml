@@ -9,11 +9,19 @@ sidebar_width = 32
 confirm_close = false
 pane_borders = true
 
+[ui.sound]
+enabled = false
+
 [advanced]
 scrollback_limit_bytes = 52428800
 
+[experimental]
+pane_history = true
+switch_ascii_input_source_in_prefix = true
+
 [theme]
 name = "catppuccin"
+auto_switch = false
 
 # Mirrors the tmux config in home-manager (modules/tmux.nix).
 [keys]
