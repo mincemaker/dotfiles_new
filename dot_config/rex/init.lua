@@ -1,6 +1,7 @@
 -- tmux (prefix ctrl+z)
 -- C-z C-z で ctrl+z が端末に届いて suspend しないよう握りつぶす
 rex.bind("ctrl+z>ctrl+z", function() return true end)
+rex.bind("ctrl+z>shift+/", "client.key_hints.show")
 rex.bind("ctrl+z>ctrl+r", "client.config.reload")
 rex.bind("ctrl+z>ctrl+n", "client.tab.next")
 rex.bind("ctrl+z>c", "client.tab.new")
