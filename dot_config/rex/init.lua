@@ -20,7 +20,9 @@ rex.bind("ctrl+z>b", "pane.go_to")
 rex.bind("ctrl+z>o", "pane.focus_next")
 rex.bind("ctrl+z>z", "pane.zoom")
 rex.bind("ctrl+z>y", "pane.copy_mode.enter")
+rex.bind("ctrl+z>[", "pane.copy_mode.enter")
 rex.bind("ctrl+z>p", "pane.paste")
+rex.bind("ctrl+z>]", "pane.paste")
 rex.bind("ctrl+z>shift+k", "client.tab.close")
 
 -- Ghostty
