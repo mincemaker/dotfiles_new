@@ -15,7 +15,7 @@
 // text/html and text/plain — without --type, cliphist stores both).
 // Access via iNiR's clipboard overlay (Mod+V).
 spawn-at-startup "bash" "-c" "wl-paste --no-newline --type text --watch ~/.config/quickshell/inir/scripts/lib/accel-run clipboard-store &"
-spawn-at-startup "bash" "-c" "wl-paste --type image --watch ~/.config/quickshell/inir/scripts/clipboard-image-store.sh &"
+spawn-at-startup "bash" "-c" "wl-paste --type image --watch inir __clipboard-image-store &"
 
 // Polkit authentication agent — needed for GUI sudo prompts (software install,
 // disk mount, etc.). iNiR's setup auto-detects which agent is installed and
@@ -30,5 +30,5 @@ spawn-at-startup "bash" "-c" "wl-paste --type image --watch ~/.config/quickshell
 // BEGIN inir-systemd-environment
 // Export XDG_MENU_PREFIX into the systemd user session and rebuild the
 // sycoca database so KDE/Qt apps see the correct .desktop entries.
-spawn-at-startup "bash" "-c" "systemctl --user import-environment XDG_MENU_PREFIX && kbuildsycoca6"
+spawn-at-startup "/home/mince/.local/bin/inir" "__session-handoff" "systemd"
 // END inir-systemd-environment
