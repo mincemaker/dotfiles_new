@@ -9,6 +9,7 @@
 
 - When debugging, inspect recent changes first: the working diff and recent commits. Do not SSH into remote machines or assume infrastructure problems without asking the user.
 - Use Podman rather than Docker unless explicitly instructed otherwise.
+- Use `z-ai/` for local AI documents such as plans and progress tracking. It is globally gitignored; do not ask whether it is ignored.
 
 ## Code and documentation
 

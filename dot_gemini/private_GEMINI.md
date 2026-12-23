@@ -36,4 +36,5 @@
 - Natural phrasing: Do not use appositive parentheticals that restate preceding nouns. Express context naturally within the sentence flow.
 
 ## Workspace Conventions
+- AI workspace: `z-ai/` is globally ignored and intended for local AI scratch files, plans, and tracking documents.
 - Browser inspection: When using `agent-browser`, include `--allow-private` for local addresses and use `--args "--no-sandbox"` if sandbox nesting is detected.
