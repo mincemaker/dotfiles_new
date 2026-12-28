@@ -1,5 +1,5 @@
 lockfile_version: '4'
-generated_at: '2026-12-28T01:58:01.597865+00:00'
+generated_at: '2026-12-28T03:21:24.988243+00:00'
 apm_version: 1.0.2
 manifest_targets:
 - agent-skills
@@ -15,11 +15,11 @@ dependencies:
   - .claude/skills/mise-dot
   - .claude/skills/mise-dot/SKILL.md
   deployed_file_hashes:
-    .agents/skills/mise-dot/SKILL.md: sha256:6152783a635f3ec7aad9217818c9f386023b164a3c2c9fda75a2fe462c94cbf1
-    .claude/skills/mise-dot/SKILL.md: sha256:6152783a635f3ec7aad9217818c9f386023b164a3c2c9fda75a2fe462c94cbf1
+    .agents/skills/mise-dot/SKILL.md: sha256:b2f34ebd83f9801c7f127329848794ea2ec3bf145c0648dc6dec95dd59767d56
+    .claude/skills/mise-dot/SKILL.md: sha256:b2f34ebd83f9801c7f127329848794ea2ec3bf145c0648dc6dec95dd59767d56
   source: local
   local_path: ./skills/mise-dot
-  content_hash: sha256:d4fd98942711257c0ec0f2305eb85b1a9730e75da0c2a1b62a3194746e4d41c7
+  content_hash: sha256:b4de143b732142f0ce7776999693175bd5270d36ad048bcac6ec02f46815589c
 deployments:
 - kind: project-relative
   target: agent-skills
@@ -38,7 +38,7 @@ deployments:
   owners:
   - ./skills/mise-dot
   active_owner: ./skills/mise-dot
-  content_hash: sha256:6152783a635f3ec7aad9217818c9f386023b164a3c2c9fda75a2fe462c94cbf1
+  content_hash: sha256:b2f34ebd83f9801c7f127329848794ea2ec3bf145c0648dc6dec95dd59767d56
 - kind: project-relative
   target: claude
   value: .claude/skills/mise-dot
@@ -56,4 +56,4 @@ deployments:
   owners:
   - ./skills/mise-dot
   active_owner: ./skills/mise-dot
-  content_hash: sha256:6152783a635f3ec7aad9217818c9f386023b164a3c2c9fda75a2fe462c94cbf1
+  content_hash: sha256:b2f34ebd83f9801c7f127329848794ea2ec3bf145c0648dc6dec95dd59767d56

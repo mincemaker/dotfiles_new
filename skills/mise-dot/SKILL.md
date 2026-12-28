@@ -29,6 +29,26 @@ mise bootstrap repos update   # clone / fast-forward ghostty-shaders ([bootstrap
 
 Editing a symlinked file edits the repo directly; just commit. No re-add step.
 
+## From the chezmoi workflow
+
+| Task | chezmoi | mise dot |
+|---|---|---|
+| Change a config | edit `dot_config/...`, `chezmoi apply` | edit `~/.config/...` or `home/<group>/...` (same file), commit |
+| Change a copy-mode file | same as above | edit live, then `mise dot add <target>`; or edit `home/`, then `mise dot apply` |
+| Start managing a file | `chezmoi add` | `mise dot add --group <group> <target>` |
+| Stop managing a file | delete the source | delete it from `home/`, then `mise dot apply` (removes the stale link) |
+| Record a change a tool made | `chezmoi re-add` | see below |
+
+A tool or app that changed a live file:
+
+1. It wrote through the symlink (verified for `mise use -g`): the change is already in `home/`. `git diff`, then commit.
+2. It replaced the symlink with a real file: `mise dot apply` stops with "refusing to overwrite existing files", and `mise run verify-migration` shows `not link`. Run `mise dot add <target>`.
+3. A copy-mode file (karabiner.json after a Karabiner-Elements GUI edit): `mise dot add --changed`.
+
+To tell 1 from 2 after an app saves: `git status` shows a diff in case 1; in case 2 it shows nothing and the target is no longer a symlink.
+
+The `chezmoi status` check becomes `git status` plus `mise dot apply --dry-run`; `mise dot diff` shows the content diff of copy-mode files. To keep the repo version instead of the live one: `git restore <file>` in case 1, `mise dot apply --force <target>` in case 2, `mise dot apply` in case 3. After `git pull`, run `mise dot apply` only if a copy-mode file changed or files were added or removed; symlinked files update at once.
+
 ## Add a new config file
 
 ```sh
@@ -53,7 +73,7 @@ This copies the file into `home/<group>/...` and replaces it with a symlink. A f
 
 - Live configs are symlinks into this checkout. `git switch` here changes them at once, and a branch without `home/` leaves every link dangling. Keep this checkout on main; use `git worktree` for other branches.
 - Rolling back to chezmoi: check out a commit that still has `dot_config/`, then `chezmoi apply --force`. It replaces the symlinks, even dangling ones, with real files.
-- `mise dot apply --yes` overwrites live edits to copy-mode files without asking. Run `mise dot add --changed` first.
+- `mise dot apply` overwrites live edits to copy-mode files. It only warns ("was edited since mise last wrote it"), and `--yes` does not stop for it. Run `mise dot add --changed` first.
 - Never `--force` without reading the conflict list: on a home-manager machine a conflict can be a home-manager symlink. Do not put files home-manager owns under `home/`.
 - Do not run `mise dot apply` on proxmox-* hosts. They are Linux, so they would get `common` + `linux`.
 - `mise dot apply` does not clone `[bootstrap.repos]`; use `mise bootstrap repos apply|update`.
