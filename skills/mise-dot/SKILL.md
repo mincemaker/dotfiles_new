@@ -45,6 +45,10 @@ This copies the file into `home/<group>/...` and replaces it with a symlink. A f
 2. Keep the live version: `mise dot add ~/<path>`. This copies it into the source and links it again.
 3. Keep the repo version instead: `mise dot apply --force <target>` (backs up the live file in mise's state dir).
 
+## Checking the migration
+
+`mise run verify-migration` (`scripts/verify-migration.sh`) renders the last chezmoi-era commit with chezmoi into a temp dir and compares every file with `~`. Content and mode must match, and each file must be a symlink into `home/`, except the copy-mode entries in `mise.toml`. It prints `PASS` or one `FAIL` line per problem, then exits 1. Before the migration on a machine, it reports only `not link` lines.
+
 ## Pitfalls
 
 - Live configs are symlinks into this checkout. `git switch` here changes them at once, and a branch without `home/` leaves every link dangling. Keep this checkout on main; use `git worktree` for other branches.

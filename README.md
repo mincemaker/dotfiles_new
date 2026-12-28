@@ -25,6 +25,7 @@ chezmoi で dotfiles を配置していた Mac と cachyos で、1 台ずつ行�
 5. `mise dot apply --force` で symlink に置き換える。元のファイルは mise の state ディレクトリにバックアップされる。
 6. もう一度 `mise dot apply` を実行する。ここで karabiner と shelley のディレクトリに 0700 が付く。
 7. `mise dot apply --dry-run` を実行し、何も変わらないことを確かめる。
+8. `mise run verify-migration` を実行し、`PASS` と出ることを確かめる。移行前の commit を chezmoi で一時ディレクトリに配置し、その全ファイルが `~` と中身とパーミッションで一致して、`home/` への symlink になっているかを比べる。
 
 ghostty-shaders は chezmoi が clone 済みなので、そのまま使える。
 

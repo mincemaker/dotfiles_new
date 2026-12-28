@@ -23,6 +23,10 @@ target = "~"
 [bootstrap.repos]
 "~/.config/ghostty/ghostty-shaders" = { url = "https://github.com/hackr-sh/ghostty-shaders.git" }
 
+[tasks.verify-migration]
+description = "移行後の ~ が、chezmoi 時代の配置と中身・パーミッションで一致し、symlink になっているかを確かめる"
+run = "scripts/verify-migration.sh"
+
 [tasks.sketchybar-restart]
 description = "paneruとsketchybarを再起動する（`paneru restart`は野良LaunchAgentを作り二重起動するので使わない）"
 run = """
