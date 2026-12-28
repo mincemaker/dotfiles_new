@@ -3,6 +3,6 @@
 # APM dependencies
 apm_modules/
 .claude/skills/
-.agents/
-.gemini/
+/.agents/
+/.gemini/
 skills/**/evals/

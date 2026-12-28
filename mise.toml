@@ -1,5 +1,27 @@
-[tools]
-chezmoi = "latest"
+[settings]
+dotfiles.root = "{{config_root}}/home"
+
+# どの group を使うかは mise.<os>.toml が決め、.miserc.toml の auto_env がそれを読ませる
+[dotfile_groups.common]
+target = "~"
+
+[dotfile_groups.common.entries]
+"~/.gemini/GEMINI.md" = { mode = "copy", permissions = "0600" }
+
+[dotfile_groups.macos]
+target = "~"
+
+[dotfile_groups.macos.entries]
+"~/.config/karabiner/karabiner.json" = { mode = "copy", permissions = "0600" }
+
+[dotfile_groups.linux]
+target = "~"
+
+[dotfiles]
+"~/.config/shelley" = { permissions = "0700" }
+
+[bootstrap.repos]
+"~/.config/ghostty/ghostty-shaders" = { url = "https://github.com/hackr-sh/ghostty-shaders.git" }
 
 [tasks.sketchybar-restart]
 description = "paneruとsketchybarを再起動する（`paneru restart`は野良LaunchAgentを作り二重起動するので使わない）"
