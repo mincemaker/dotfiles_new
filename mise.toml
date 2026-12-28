@@ -23,6 +23,13 @@ target = "~"
 [bootstrap.repos]
 "~/.config/ghostty/ghostty-shaders" = { url = "https://github.com/hackr-sh/ghostty-shaders.git" }
 
+[tasks.mise-dot-status]
+description = "home/ の未コミットの変更と、mise dot の配置のずれを確認する"
+run = """
+git status --short -- home/
+mise dot apply --dry-run
+"""
+
 [tasks.verify-migration]
 description = "移行後の ~ が、chezmoi 時代の配置と中身・パーミッションで一致し、symlink になっているかを確かめる"
 run = "scripts/verify-migration.sh"

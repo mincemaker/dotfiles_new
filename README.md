@@ -34,7 +34,7 @@ mise bootstrap repos update  # ghostty-shaders を clone または更新する
 
 アプリが保存したあと `git status` に差分が出れば 1、出なければ 2 と考えてよい。
 
-`chezmoi status` で確かめていたずれは、`git status` と `mise dot apply --dry-run` で確かめる。copy のファイルの中身の違いは `mise dot diff` で見る。リポジトリの側を正とするときは、1 なら `git restore <file>`、2 なら `mise dot apply --force <target>`、3 なら `mise dot apply` を実行する。`git pull` のあとに `mise dot apply` が要るのは、copy のファイルが変わったときと、ファイルが増えたり減ったりしたときだけ。
+`chezmoi status` の代わりに `mise run mise-dot-status` を実行する。`git status --short -- home/` で未コミットの変更を、`mise dot apply --dry-run` で配置のずれを確認する。copy のファイルの中身の違いは `mise dot diff` で見る。リポジトリの側を正とするときは、1 なら `git restore <file>`、2 なら `mise dot apply --force <target>`、3 なら `mise dot apply` を実行する。`git pull` のあとに `mise dot apply` が要るのは、copy のファイルが変わったときと、ファイルが増えたり減ったりしたときだけ。
 
 ## chezmoi 時代の管理からの移行
 

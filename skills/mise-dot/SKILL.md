@@ -47,7 +47,7 @@ A tool or app that changed a live file:
 
 To tell 1 from 2 after an app saves: `git status` shows a diff in case 1; in case 2 it shows nothing and the target is no longer a symlink.
 
-The `chezmoi status` check becomes `git status` plus `mise dot apply --dry-run`; `mise dot diff` shows the content diff of copy-mode files. To keep the repo version instead of the live one: `git restore <file>` in case 1, `mise dot apply --force <target>` in case 2, `mise dot apply` in case 3. After `git pull`, run `mise dot apply` only if a copy-mode file changed or files were added or removed; symlinked files update at once.
+Use `mise run mise-dot-status` in place of `chezmoi status`. It runs `git status --short -- home/` and `mise dot apply --dry-run`. `mise dot diff` shows the content diff of copy-mode files. To keep the repo version instead of the live one: `git restore <file>` in case 1, `mise dot apply --force <target>` in case 2, `mise dot apply` in case 3. After `git pull`, run `mise dot apply` only if a copy-mode file changed or files were added or removed; symlinked files update at once.
 
 ## Add a new config file
 
