@@ -1,38 +1,25 @@
-# dotfiles_new — chezmoi source directory
+# dotfiles_new — mise dot source directory
 
 ## Critical constraint
 
-- This repo is a **chezmoi source directory only** on the home-manager managed PC.
-- Run `chezmoi status --source <dotfiles-dir>` to inspect — **never run `chezmoi apply`**.
-- Reason: home-manager owns the dotfiles on that machine; applying chezmoi would conflict.
+- home-manager also writes dotfiles. Never put a file home-manager owns under `home/`, and never run `mise dot apply --force` without checking that no conflict is a home-manager symlink.
+- Do not run `mise dot apply` on proxmox-* hosts.
+- Live configs are symlinks into this checkout, so switching branches here changes them at once. Keep this checkout on main and use `git worktree` for other branches.
+- Workflow details: `skills/mise-dot/SKILL.md`.
 
 ## Repo structure
 
 ```
-dot_config/    → ~/.config/  (fish, nvim, ghostty, bottom, polybar, ranger, starship.toml)
-dot_tmux.conf  → ~/.tmux.conf
-dot_zshrc      → ~/.zshrc
-dot_gitconfig  → ~/.gitconfig
+home/common/  → ~  (all machines)
+home/macos/   → ~  (macOS: borders, bottom, ghostty/config, karabiner, mise, paneru, sketchybar)
+home/linux/   → ~  (Linux: niri, rofi, easyeffects)
 ```
 
-- `dot_*` prefix is the chezmoi convention for files in `~/.`.
-- `dot_config/` entries map directly (no `dot_` prefix needed for `dot_config` itself → `~/.config`).
-
-## Key config details
-
-- **tmux**: prefix is `C-z` (`C-b` is prefix2), vi copy mode, OSC52 clipboard. `prefix+T` launches sesh session picker (fzf-tmux) when sesh is on PATH.
-- **zsh**: starship prompt, fzf integration, emacs key bindings.
-- **fish**: CachyOS aliases (`eza`-based listings, pacman helpers), depot_tools PATH.
-- **git**: user = mincemaker, editor = vim.
-
-## Hostname exclusions
-
-- `.chezmoiignore.tmpl`: ignores **all files** on hostname `cachyos-x8664`.
+- Paths under `home/<group>/` are the target paths as-is, with no prefixes.
+- Executable bits are tracked in git.
+- Groups are declared in `mise.toml`. `mise.macos.toml` and `mise.linux.toml` select them per OS through `auto_env` in `.miserc.toml`.
+- `karabiner.json` and `.gemini/GEMINI.md` are copied with 0600, not symlinked. After editing the live file, run `mise dot add <target>` to copy the edit back.
 
 ## External deps
 
-- `.chezmoiexternal.toml`: pulls `ghostty-shaders` git repo into `.config/ghostty/ghostty-shaders`.
-
-## Tooling
-
-- `mise.toml` manages chezmoi tool version.
+- `[bootstrap.repos]` in `mise.toml` clones `ghostty-shaders` into `~/.config/ghostty/ghostty-shaders` (`mise bootstrap repos apply`).

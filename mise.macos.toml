@@ -1,0 +1,5 @@
+[bootstrap]
+dotfile_groups = ["common", "macos"]
+
+[dotfiles]
+"~/.config/karabiner" = { permissions = "0700" }

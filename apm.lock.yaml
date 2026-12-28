@@ -1,77 +1,59 @@
-lockfile_version: '1'
-generated_at: '2026-09-11T16:44:21.558473+00:00'
-apm_version: 0.30.0
+lockfile_version: '4'
+generated_at: '2026-12-28T01:58:01.597865+00:00'
+apm_version: 1.0.2
+manifest_targets:
+- agent-skills
+- claude
 dependencies:
-- repo_url: _local/chezmoi-sync
-  name: chezmoi-sync
+- repo_url: _local/mise-dot
+  name: mise-dot
   version: unknown
   package_type: claude_skill
   deployed_files:
-  - .agents/skills/chezmoi-sync
-  - .agents/skills/chezmoi-sync/SKILL.md
-  - .agents/skills/chezmoi-sync/evals/evals.json
-  - .claude/skills/chezmoi-sync
-  - .claude/skills/chezmoi-sync/SKILL.md
-  - .claude/skills/chezmoi-sync/evals/evals.json
+  - .agents/skills/mise-dot
+  - .agents/skills/mise-dot/SKILL.md
+  - .claude/skills/mise-dot
+  - .claude/skills/mise-dot/SKILL.md
   deployed_file_hashes:
-    .agents/skills/chezmoi-sync/SKILL.md: sha256:f9b3f40fe894dbaae3893b86b34f35545db83ad9a7b6f3733a782bfbf7051c7b
-    .agents/skills/chezmoi-sync/evals/evals.json: sha256:1b26939997ca2028ccfd6b2a22f77e931ea5fb9a864d0a14b5410a5110e4147c
-    .claude/skills/chezmoi-sync/SKILL.md: sha256:f9b3f40fe894dbaae3893b86b34f35545db83ad9a7b6f3733a782bfbf7051c7b
-    .claude/skills/chezmoi-sync/evals/evals.json: sha256:1b26939997ca2028ccfd6b2a22f77e931ea5fb9a864d0a14b5410a5110e4147c
+    .agents/skills/mise-dot/SKILL.md: sha256:6152783a635f3ec7aad9217818c9f386023b164a3c2c9fda75a2fe462c94cbf1
+    .claude/skills/mise-dot/SKILL.md: sha256:6152783a635f3ec7aad9217818c9f386023b164a3c2c9fda75a2fe462c94cbf1
   source: local
-  local_path: ./skills/chezmoi-sync
+  local_path: ./skills/mise-dot
+  content_hash: sha256:d4fd98942711257c0ec0f2305eb85b1a9730e75da0c2a1b62a3194746e4d41c7
 deployments:
 - kind: project-relative
   target: agent-skills
-  value: .agents/skills/chezmoi-sync
+  value: .agents/skills/mise-dot
   runtime: null
   scope: project
   owners:
-  - ./skills/chezmoi-sync
-  active_owner: ./skills/chezmoi-sync
+  - ./skills/mise-dot
+  active_owner: ./skills/mise-dot
   content_hash: null
 - kind: project-relative
   target: agent-skills
-  value: .agents/skills/chezmoi-sync/SKILL.md
+  value: .agents/skills/mise-dot/SKILL.md
   runtime: null
   scope: project
   owners:
-  - ./skills/chezmoi-sync
-  active_owner: ./skills/chezmoi-sync
-  content_hash: sha256:f9b3f40fe894dbaae3893b86b34f35545db83ad9a7b6f3733a782bfbf7051c7b
-- kind: project-relative
-  target: agent-skills
-  value: .agents/skills/chezmoi-sync/evals/evals.json
-  runtime: null
-  scope: project
-  owners:
-  - ./skills/chezmoi-sync
-  active_owner: ./skills/chezmoi-sync
-  content_hash: sha256:1b26939997ca2028ccfd6b2a22f77e931ea5fb9a864d0a14b5410a5110e4147c
+  - ./skills/mise-dot
+  active_owner: ./skills/mise-dot
+  content_hash: sha256:6152783a635f3ec7aad9217818c9f386023b164a3c2c9fda75a2fe462c94cbf1
 - kind: project-relative
   target: claude
-  value: .claude/skills/chezmoi-sync
+  value: .claude/skills/mise-dot
   runtime: null
   scope: project
   owners:
-  - ./skills/chezmoi-sync
-  active_owner: ./skills/chezmoi-sync
+  - ./skills/mise-dot
+  active_owner: ./skills/mise-dot
   content_hash: null
 - kind: project-relative
   target: claude
-  value: .claude/skills/chezmoi-sync/SKILL.md
+  value: .claude/skills/mise-dot/SKILL.md
   runtime: null
   scope: project
   owners:
-  - ./skills/chezmoi-sync
-  active_owner: ./skills/chezmoi-sync
-  content_hash: sha256:f9b3f40fe894dbaae3893b86b34f35545db83ad9a7b6f3733a782bfbf7051c7b
-- kind: project-relative
-  target: claude
-  value: .claude/skills/chezmoi-sync/evals/evals.json
-  runtime: null
-  scope: project
-  owners:
-  - ./skills/chezmoi-sync
-  active_owner: ./skills/chezmoi-sync
-  content_hash: sha256:1b26939997ca2028ccfd6b2a22f77e931ea5fb9a864d0a14b5410a5110e4147c
+  - ./skills/mise-dot
+  active_owner: ./skills/mise-dot
+  content_hash: sha256:6152783a635f3ec7aad9217818c9f386023b164a3c2c9fda75a2fe462c94cbf1
