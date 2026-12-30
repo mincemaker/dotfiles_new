@@ -22,7 +22,10 @@
                             {
                                 "conditions": [
                                     {
-                                        "bundle_identifiers": ["^dev\\.herdr\\.app$", "^com\\.superlogical\\.rex$"],
+                                        "bundle_identifiers": [
+                                            "^dev\\.herdr\\.app$",
+                                            "^com\\.superlogical\\.rex$"
+                                        ],
                                         "type": "frontmost_application_if"
                                     },
                                     {
@@ -56,6 +59,15 @@
                         "device_address": "c6-0f-3b-94-8e-4d",
                         "is_keyboard": true,
                         "is_pointing_device": true
+                    },
+                    "ignore": false
+                },
+                {
+                    "identifiers": {
+                        "is_keyboard": true,
+                        "is_pointing_device": true,
+                        "product_id": 22,
+                        "vendor_id": 1278
                     },
                     "ignore": false
                 }
