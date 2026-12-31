@@ -1,3 +1,28 @@
+// >>> inir-niri-26.12 >>>
+// What niri 26.12 brings; under an older niri iNiR takes this block out. Your rules below win over these.
+
+// Typing in niri's overview searches in iNiR.
+layer-rule {
+    match namespace="^quickshell:overviewTyping$"
+
+    focus-on-type-in-overview true
+}
+
+// On a screen with variable refresh on demand, whatever fills the screen gets it.
+window-rule {
+    match app-id=""
+
+    variable-refresh-rate "fullscreen-only"
+}
+
+// Games that wait for the screen keep running out of view instead of hanging.
+window-rule {
+    match app-id="^(gamescope|steam_app_[0-9]+)$"
+
+    offscreen-fps 5
+}
+// <<< inir-niri-26.12 <<<
+
 // ─────────────────────────────────────────────────────────────────────────────
 // 30 — Window rules
 // ─────────────────────────────────────────────────────────────────────────────
